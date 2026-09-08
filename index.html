@@ -430,8 +430,8 @@ async function loadData() {
   }
 }
 
-const fmt=n=>{if(!n&&n!==0)return' - ';const a=Math.abs(n),p=n<0?'-':'';return a>=100000?p+'Rs.'+(a/100000).toFixed(2)+'L':a>=1000?p+'Rs.'+(a/1000).toFixed(1)+'K':p+'Rs.'+Math.round(a);};
-const fmtFull=n=>n?'Rs.'+Math.abs(n).toLocaleString('en-IN'):'Rs.0';
+const fmt=n=>{if(!n&&n!==0)return' - ';const a=Math.abs(n),p=n<0?'-':'';return a>=100000?p+'₹'+(a/100000).toFixed(2)+'L':a>=1000?p+'₹'+(a/1000).toFixed(1)+'K':p+'₹'+Math.round(a);};
+const fmtFull=n=>n?'₹'+Math.abs(n).toLocaleString('en-IN'):'Rs.0';
 const fmtDate=d=>!d?' - ':new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'});
 const monthLbl=m=>{const[y,mo]=m.split('-');return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+y.slice(2);};
 const modeClass=m=>{if(!m)return'';const ml=m.toLowerCase();return ml.includes('cash')&&ml.includes('online')?'mode-mixed':ml.includes('online')||ml.includes('gpay')||ml.includes('upi')?'mode-online':ml.includes('cash')?'mode-cash':'mode-mixed';};
