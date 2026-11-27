@@ -352,8 +352,7 @@ window.onload = () => { loadData(); loadReminders(); };
 
 async function loadReminders() {
   try {
-    const r = await apiGet('getUnpaidRooms');
-    const d = await r.json();
+    const d = await apiGet('getUnpaidRooms');
     if(d.success && d.unpaid.length > 0) {
       const wrap = document.getElementById('reminderWrap');
       const list = document.getElementById('reminderList');
@@ -484,12 +483,8 @@ function renderTable(txns) {
   </tr>`).join('');
 }
 
-async function openExcel(){
-  try{
-    const r=await Promise.resolve({json:()=>({success:true})});
-    const d=await r.json();
-    if(!d.success) alert('Could not open Excel: '+d.error);
-  }catch(e){alert('Could not reach server.');}
+function openExcel(){
+  window.open('https://docs.google.com/spreadsheets/d/1_Qn6kmC_gPpRT7XWG929C-ZgIdnQkEVWS-F2EaM1KeE','_blank');
 }
 
 const isCash = m => m && m.toLowerCase().includes('cash') && !m.toLowerCase().includes('online');
