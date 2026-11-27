@@ -354,7 +354,7 @@ const DESCRIPTIONS=['Room Book - AC','Room Book - Non AC','Room Book 2 Nos','Roo
 
 window.onload=()=>{
   document.getElementById('entryDate').value=new Date().toISOString().split('T')[0];
-  apiGet('getSummary').then(r=>r.json()).then(d=>{
+  apiGet('getSummary').then(d=>{
     if(d.success){document.getElementById('statusDot').className='status-dot connected';document.getElementById('statusText').textContent='Connected to Excel';}
   }).catch(()=>document.getElementById('statusText').textContent='Offline');
 };
@@ -428,17 +428,14 @@ async function submitEntry(){
   document.getElementById('submitText').textContent='Saving…';
 
   try{
-    const res=await fetch('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
+    const data=await apiPost('addEntry',{
         date,description:fullDesc,
         income:currentType==='income'?amount:null,
         expense:currentType==='expense'?amount:null,
         mode,room:selectedRooms.join(', '),
         count:selectedRooms.length,
         category
-      })
-    });
-    const data=await res.json();
+      });
     if(data.success){
       showToast(`✅ Saved! ₹${amount.toLocaleString('en-IN')} ${currentType} — "${fullDesc}"`);
       resetForm();
