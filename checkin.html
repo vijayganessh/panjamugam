@@ -396,18 +396,13 @@ async function submitCheckin() {
   document.getElementById('submitText').textContent = 'Saving…';
 
   try {
-    const r = await fetch('/api/checkin',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
+    const d = await apiPost('checkin',{
         room: selectedRoom, name, phone,
         address: document.getElementById('guestAddress').value.trim(),
         aadhar: document.getElementById('guestAadhar').value.trim(),
         checked_in: document.getElementById('checkIn').value,
         checked_out: document.getElementById('checkOut').value
-      })
-    });
-    const d = await r.json();
+      });
     if(d.success){
       showSuccess(d, name, phone);
     } else {
